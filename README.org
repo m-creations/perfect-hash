@@ -1,0 +1,8 @@
+#+title: perfect-hash
+
+Minimal perfect hashing for Common Lisp.
+
+* Licence
+
+GNU Affero General Public License, version 3 or later; see ~LICENCE~
+and ~NOTICE~.
