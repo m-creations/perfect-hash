@@ -1,6 +1,68 @@
 #+title: perfect-hash
 
-Minimal perfect hashing for Common Lisp.
+Minimal perfect hashing for Common Lisp (SBCL): maps a static key set
+bijectively onto ~0..n-1~. Hash-and-displace of the CHD family
+(Belazzougui, Botelho, Dietzfelbinger 2009), simplified to a seed
+search per bucket. A table is built once and immutable afterwards, so
+concurrent readers need no lock.
+
+#+begin_src lisp
+(let ((ph (perfect-hash:build '("apple" "banana" "cherry"))))
+  (perfect-hash:lookup ph "banana")   ; => an index in 0..2
+  (perfect-hash:lookup ph "durian"))  ; => NIL
+#+end_src
+
+Keys are strings (hashed as their UTF-8 octets), octet vectors and
+non-negative integers. A string and its UTF-8 octets are the same key.
+A duplicate signals ~duplicate-key~.
+
+~build~ stores a 64-bit digest per key, so ~lookup~ answers ~NIL~ for
+a key outside the set, up to a false-positive bound of 2^{-64}. With
+~:verify nil~ no digests are stored and every key maps to some index.
+
+* Tests
+
+#+begin_src lisp
+(asdf:test-system "perfect-hash")
+#+end_src
+
+* Prior art
+
+[[https://github.com/vseloved/const-table][vseloved/const-table]]
+(Vsevolod Dyomkin, 2018, with a
+[[https://lisp-univ-etc.blogspot.com/2018/01/minimal-perfect-hash-tables-in-common.html][write-up]]):
+the two-level construction of Botelho and Ziviani, optimised for
+memory. It omits stored keys and accepts controlled false positives.
+This library makes the opposite trade and verifies membership.
+
+* References
+
+- D. Belazzougui, F. C. Botelho, M. Dietzfelbinger: "Hash, Displace,
+  and Compress". Algorithms - ESA 2009, Lecture Notes in Computer
+  Science, Springer, 2009, pages 682-693.
+  [[https://doi.org/10.1007/978-3-642-04128-0_61][doi:10.1007/978-3-642-04128-0_61]];
+  [[https://cmph.sourceforge.net/papers/esa09.pdf][preprint]].
+  The construction used here.
+- R. Pagh: "Hash and Displace: Efficient Evaluation of Minimal Perfect
+  Hash Functions". Algorithms and Data Structures (WADS 1999), Lecture
+  Notes in Computer Science, Springer, 1999, pages 49-54.
+  [[https://doi.org/10.1007/3-540-48447-7_5][doi:10.1007/3-540-48447-7_5]];
+  [[https://tidsskrift.dk/brics/article/view/20070][report BRICS RS-99-13]].
+  The scheme the construction builds on.
+- F. C. Botelho, N. Ziviani: "External perfect hashing for very large
+  key sets". Proceedings of the 16th ACM Conference on Information and
+  Knowledge Management (CIKM 2007), pages 653-662.
+  [[https://doi.org/10.1145/1321440.1321532][doi:10.1145/1321440.1321532]].
+  The construction of const-table.
+- A. Appleby: MurmurHash3,
+  [[https://github.com/aappleby/smhasher/blob/master/src/MurmurHash3.cpp][~src/MurmurHash3.cpp~]]
+  of SMHasher, public domain. Its function ~fmix64~ is the 64-bit
+  finaliser of the hash.
+- L. Noll, K. Vo, D. Eastlake 3rd, T. Hansen: "The FNV
+  Non-Cryptographic Hash Algorithm".
+  [[https://www.ietf.org/archive/id/draft-eastlake-fnv-19.txt][IETF RFC draft]], February 2023.
+  The 64-bit offset basis of the hash; see also the
+  [[https://www.isthe.com/chongo/tech/comp/fnv/index.html][authors' page]].
 
 * Licence
 
