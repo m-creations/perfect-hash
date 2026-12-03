@@ -10,17 +10,20 @@ perfect-hash is published under the GNU Affero General Public License
 commercial licences. A contribution can only be merged when it can be
 distributed under both.
 
-You therefore accept the Contributor Licence Agreement, once.
+You therefore have to accept the Contributor Licence Agreement, once.
 
-Read [[./LICENCES/CONTRIBUTOR_LICENCE_AGREEMENT.md][LICENCES/CONTRIBUTOR_LICENCE_AGREEMENT.md]]. You keep the ownership of
+Read the [[https://github.com/m-creations/licensing/blob/main/CONTRIBUTOR_LICENCE_AGREEMENT.md][Contributor Licence Agreement]]. You keep the ownership of
 your contribution and grant m-creations GmbH the right to distribute it
 under the AGPL and under other licence terms. In return, m-creations
 GmbH commits to keep every merged contribution available under an
 open-source licence.
 
 When you open your first pull request, a bot asks you to accept the
-agreement. Accepting takes one click with the account that opened the
-pull request, and it covers your later contributions as well. A pull
+agreement. You accept by posting the exact text which is displayed to
+you by the bot in a comment on the pull request.
+
+The acceptance is recorded in the branch =contributor-signatures= of
+this repository and covers your later contributions as well. A pull
 request is merged only after every author of its commits has accepted.
 
 If you contribute on behalf of your employer, make sure that you are
@@ -61,5 +64,13 @@ the one you submitted. You remain its author.
 * Reporting a security problem
 
 Do not open a public issue for a vulnerability. Report it by e-mail to
-security@m-creations.net, with the steps to reproduce it. We confirm
+security@m-creations.com, with the steps to reproduce it. We confirm
 the receipt and tell you how we proceed.
+
+* Licence of this file
+
+The text in this file is published under [[./LICENSES/AGPL-3.0-or-later.txt][GNU Affero General Public License, version 3 or later]]. m-creations GmbH also offers the library under commercial licences.
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+SPDX-FileCopyrightText: © 2026 m-creations GmbH
