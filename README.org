@@ -67,7 +67,7 @@ This library makes the opposite trade and verifies membership.
 
 * Contributions
 
-see [[./CONTRIBUTING.org][CONTRIBUTING.org]]
+See [[./CONTRIBUTING.org][CONTRIBUTING.org]]
 
 * Licence
 
