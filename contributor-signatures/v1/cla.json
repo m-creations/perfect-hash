@@ -1,3 +1,12 @@
 {
-   "signedContributors": []
+  "signedContributors": [
+    {
+      "name": "darabi",
+      "id": 473055,
+      "comment_id": 7377939640,
+      "created_at": "2026-12-03T12:16:52Z",
+      "repoId": 1480908664,
+      "pullRequestNo": 3
+    }
+  ]
 }
